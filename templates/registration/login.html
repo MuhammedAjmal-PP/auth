@@ -1,0 +1,18 @@
+
+{% extends "base.html" %}
+{% block title %}Log In{% endblock title %}
+{% load static %}
+{% block icon %} <link rel="icon" href="{% static "img/login.png" %}"> {% endblock icon %}
+{% block content %}
+<div class="shadow-wrap">
+ <div class="form-wrap">
+  <h3>Login </h3>
+<form method="POST">
+ {% csrf_token %}
+ {{form}}
+ <button type="submit">Submit</button>
+</form>
+<a class="signup-link" href="{% url "signup" %}">Signup</a>
+</div>
+</div>
+{% endblock content %}
